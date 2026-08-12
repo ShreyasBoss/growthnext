@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grownext Biochem - Green Growth, Bright Future</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2D6A4F',
+                        secondary: '#40916C',
+                        accent: '#52B788',
+                        light: '#D8F3DC',
+                        dark: '#1B4332',
+                        cream: '#F0FDF4',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-poppins bg-white">
+    
+    <!-- Header -->
+    <header class="fixed w-full z-50 transition-all duration-300" id="header">
+        <div class="bg-dark text-white">
+            <div class="container mx-auto px-4 py-2 flex justify-between items-center text-sm">
+                <div class="hidden md:flex space-x-6">
+                    <a href="tel:8847705234" class="hover:text-accent transition">
+                        <i class="fas fa-phone mr-2"></i>88-477-05234
+                    </a>
+                    <a href="mailto:info@grownextbiochem.com" class="hover:text-accent transition">
+                        <i class="fas fa-envelope mr-2"></i>info@grownextbiochem.com
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="#" class="hover:text-accent transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-accent transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-accent transition"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-accent transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white shadow-lg" id="navbar">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center py-4">
+                    <!-- Logo -->
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <img src="./images/logo-2.png" class="size-24" alt="">
+                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden lg:flex space-x-8">
+                        <a href="index.html" class="text-primary font-semibold hover:text-accent transition border-b-2 border-accent pb-1">Home</a>
+                        <a href="about.html" class="text-gray-700 font-medium hover:text-accent transition">About Us</a>
+                        <a href="products.html" class="text-gray-700 font-medium hover:text-accent transition">Products</a>
+                        <a href="index.html#why-us" class="text-gray-700 font-medium hover:text-accent transition">Why Us</a>
+                        <a href="contact.html" class="text-gray-700 font-medium hover:text-accent transition">Contact</a>
+                    </nav>
+                    
+                    <!-- CTA Button -->
+                    <a href="contact.html" class="hidden lg:inline-block bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-dark transition duration-300 transform hover:scale-105">
+                        Get In Touch
+                    </a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="lg:hidden text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-lg">
+            <div class="container mx-auto px-4 py-4 space-y-3">
+                <a href="index.html" class="block text-primary font-semibold py-2 border-b border-gray-100">Home</a>
+                <a href="about.html" class="block text-gray-700 font-medium py-2 border-b border-gray-100">About Us</a>
+                <a href="products.html" class="block text-gray-700 font-medium py-2 border-b border-gray-100">Products</a>
+                <a href="index.html#why-us" class="block text-gray-700 font-medium py-2 border-b border-gray-100">Why Us</a>
+                <a href="contact.html" class="block text-gray-700 font-medium py-2 border-b border-gray-100">Contact</a>
+                <a href="contact.html" class="block bg-primary text-white text-center px-6 py-3 rounded-full font-semibold mt-4">Get In Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Owl Carousel -->
+<!-- Hero Section with Owl Carousel - Background Images & Centered Text -->
+<section class="relative overflow-hidden pt-0 mt-0">
+    <div class="owl-carousel owl-theme hero-carousel">
+        <!-- Slide 1 - Agriculture Field -->
+        <div class="relative min-h-screen flex items-center justify-center bg-cover bg-center" 
+             style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-dark/70"></div>
+            
+            <!-- Gradient Overlay for better text readability -->
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/50 via-dark/60 to-dark/70"></div>
+            
+            <!-- Content -->
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center text-white max-w-3xl mx-auto pt-32 lg:pt-0">
+                    <!-- Company Name -->
+                    <div class="mb-6">
+                        <span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-5 py-1.5 text-xs font-semibold tracking-wider uppercase">
+                            Grownext Biochem
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold leading-snug mb-4">
+                        Transforming Farming Through <span class="text-accent">Sustainable</span> Agri-Inputs
+                    </h1>
+                    
+                    <p class="text-sm lg:text-base text-gray-200 leading-relaxed mb-6 max-w-xl mx-auto">
+                        Trusted, eco-conscious products that boost farm productivity sustainably.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="products.html" class="bg-accent text-dark px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold hover:bg-light transition duration-300 transform hover:scale-105 inline-block text-xs lg:text-sm">
+                            Explore Products <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="contact.html" class="border-2 border-white text-white px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold hover:bg-white hover:text-dark transition duration-300 transform hover:scale-105 inline-block text-xs lg:text-sm">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2 - Farmer in Field -->
+        <div class="relative min-h-screen flex items-center justify-center bg-cover bg-center" 
+             style="background-image: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-dark/70"></div>
+            
+            <!-- Content -->
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center text-white max-w-3xl mx-auto pt-32 lg:pt-0">
+                    <!-- Company Name -->
+                    <div class="mb-6">
+                        <span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-5 py-1.5 text-xs font-semibold tracking-wider uppercase">
+                            Grownext Biochem
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold leading-snug mb-4">
+                        Science-Backed <span class="text-light">Solutions</span> for Modern Farming
+                    </h1>
+                    
+                    <p class="text-sm lg:text-base text-gray-200 leading-relaxed mb-6 max-w-xl mx-auto">
+                        Complete range of Bio-Stimulants, PGRs & Micronutrients for better yields.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="products.html" class="bg-white text-dark px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold hover:bg-light transition duration-300 transform hover:scale-105 inline-block text-xs lg:text-sm">
+                            View Products <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="about.html" class="border-2 border-white text-white px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold hover:bg-white hover:text-dark transition duration-300 transform hover:scale-105 inline-block text-xs lg:text-sm">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3 - Green Crops -->
+        <div class="relative min-h-screen flex items-center justify-center bg-cover bg-center" 
+             style="background-image: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-dark/70"></div>
+            
+            <!-- Content -->
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center text-white max-w-3xl mx-auto pt-32 lg:pt-0">
+                    <!-- Company Name -->
+                    <div class="mb-6">
+                        <span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-5 py-1.5 text-xs font-semibold tracking-wider uppercase">
+                            Grownext Biochem
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold leading-snug mb-4">
+                        Protecting <span class="text-accent">Soil Health</span> for Future Generations
+                    </h1>
+                    
+                    <p class="text-sm lg:text-base text-gray-200 leading-relaxed mb-6 max-w-xl mx-auto">
+                        Environment-first solutions that protect soil, water & biodiversity.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="products.html" class="bg-accent text-dark px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold hover:bg-light transition duration-300 transform hover:scale-105 inline-block text-xs lg:text-sm">
+                            Explore Products <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="contact.html" class="border-2 border-white text-white px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold hover:bg-white hover:text-dark transition duration-300 transform hover:scale-105 inline-block text-xs lg:text-sm">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Carousel Navigation -->
+    <div class="absolute bottom-8 lg:bottom-10 left-1/2 transform -translate-x-1/2 z-20 flex space-x-4">
+        <button class="hero-prev bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white w-10 h-10 lg:w-11 lg:h-11 rounded-full transition flex items-center justify-center">
+            <i class="fas fa-arrow-left text-xs lg:text-sm"></i>
+        </button>
+        <button class="hero-next bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white w-10 h-10 lg:w-11 lg:h-11 rounded-full transition flex items-center justify-center">
+            <i class="fas fa-arrow-right text-xs lg:text-sm"></i>
+        </button>
+    </div>
+</section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-cream" id="about">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="bg-white rounded-3xl p-8 shadow-xl">
+                        <div class="bg-primary/10 rounded-2xl p-8 flex items-center justify-center">
+                            <i class="fas fa-tractor text-8xl text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-accent text-white rounded-2xl p-6 shadow-lg">
+                        <p class="text-3xl font-bold">25+</p>
+                        <p class="text-sm">Years of Excellence</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <span class="text-accent font-semibold text-sm uppercase tracking-wider">About Company</span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark leading-tight">
+                        Grownext Biochem – <span class="text-primary">Green Growth, Bright Future</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Grownext Biochem is a dynamic and innovation-driven agricultural solutions company based in India. Established with a deep-rooted belief in "Green Growth, Bright Future", we specialize in the manufacturing and marketing of high-quality Bio-Stimulants, Bio-Pesticides, Plant Growth Regulators (PGRs), and Micronutrient formulations.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Our brand stands for progress in farming, productivity with sustainability, and empowering farmers with trusted, eco-conscious products that deliver real results.
+                    </p>
+                    <div class="flex flex-wrap gap-6 pt-4">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">15+</p>
+                            <p class="text-sm text-gray-600">Specialized Products</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">4</p>
+                            <p class="text-sm text-gray-600">Product Categories</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">PAN</p>
+                            <p class="text-sm text-gray-600">India Presence</p>
+                        </div>
+                    </div>
+                    <a href="about.html" class="inline-block bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-dark transition duration-300">
+                        Know More About Us <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider">Our Vision & Mission</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-dark mt-4">Driving Sustainable Agriculture Forward</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-cream rounded-2xl p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Our Vision</h3>
+                    <p class="text-gray-600">To be a trusted leader in sustainable agriculture by delivering innovative, eco-friendly solutions that ensure farm productivity, soil vitality, and long-term agricultural prosperity.</p>
+                </div>
+                
+                <div class="bg-cream rounded-2xl p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Our Mission</h3>
+                    <p class="text-gray-600">To empower farmers with world-class agricultural inputs, promote sustainable and residue-free farming practices, and drive growth through research, innovation, and field-proven technologies.</p>
+                </div>
+                
+                <div class="bg-cream rounded-2xl p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">What We Do</h3>
+                    <p class="text-gray-600">We provide a comprehensive portfolio of agri-inputs that address every stage of crop development—from root initiation to flowering and fruiting.</p>
+                </div>
+                
+                <div class="bg-cream rounded-2xl p-8 hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-dark rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-4">Our Commitment</h3>
+                    <p class="text-gray-600">Reducing chemical load on Indian farms, improving soil health, supporting organic farming, and bridging traditional practices with modern agri-technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 bg-cream" id="why-us">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider">Why Choose Us</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-dark mt-4">The Grownext Biochem Advantage</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-lightbulb text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Farmer-Centric Innovation</h3>
+                    <p class="text-gray-600">Our R&D focuses on real-world field problems, ensuring that our products deliver visible, reliable results on-ground.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-leaf text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Eco-Safe & Sustainable</h3>
+                    <p class="text-gray-600">All our products are formulated with an environmental-first approach—ensuring safety for soil, water, pollinators, and biodiversity.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-certificate text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Certified Manufacturing</h3>
+                    <p class="text-gray-600">Our production units follow strict quality controls and are certified to meet national and international standards.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-dark/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-map-marked-alt text-dark text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Pan-India Reach</h3>
+                    <p class="text-gray-600">We have a growing network of dealers, distributors, and field experts working closely with farming communities across India.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chalkboard-teacher text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Education & Support</h3>
+                    <p class="text-gray-600">We conduct regular farmer training programs, crop advisory services, and on-field demonstrations to maximize returns.</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-hand-holding-heart text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Commitment to Future</h3>
+                    <p class="text-gray-600">Reducing chemical load, improving soil health, supporting organic farming, and bridging traditional practices with modern agri-technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories Overview -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold text-sm uppercase tracking-wider">Our Products</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-dark mt-4">Comprehensive Agri-Input Solutions</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Discover our range of innovative agricultural solutions designed to boost crop productivity sustainably.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <a href="products.html" class="bg-cream rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-dark transition">
+                        <i class="fas fa-seedling text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Bio-Stimulants</h3>
+                    <p class="text-gray-600 text-sm">Natural formulations that enhance plant vigor and stimulate root development.</p>
+                </a>
+                
+                <a href="products.html" class="bg-cream rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-dark transition">
+                        <i class="fas fa-shield-virus text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Bio-Pesticides</h3>
+                    <p class="text-gray-600 text-sm">Organic biological agents that combat soil-borne pathogens naturally.</p>
+                </a>
+                
+                <a href="products.html" class="bg-cream rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-dark transition">
+                        <i class="fas fa-flower text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Plant Growth Regulators</h3>
+                    <p class="text-gray-600 text-sm">Scientifically formulated to promote flowering and enhance fruit setting.</p>
+                </a>
+                
+                <a href="products.html" class="bg-cream rounded-2xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-20 h-20 bg-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary transition">
+                        <i class="fas fa-flask text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">Micronutrients</h3>
+                    <p class="text-gray-600 text-sm">Advanced nutritional formulations for superior vegetative growth.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-dark">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Ready To Boost Your Farm's Productivity?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">Get in touch with our experts today and discover how our sustainable agri-inputs can transform your farming.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="contact.html" class="bg-accent text-dark px-8 py-4 rounded-full font-bold hover:bg-light transition duration-300 transform hover:scale-105">
+                    Get a Quote <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="products.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-dark transition duration-300 transform hover:scale-105">
+                    Explore Products <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-dark text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Grownext</h3>
+                            <p class="text-xs text-gray-400">Biochem</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Grownext Biochem is a dynamic and innovation-driven agricultural solutions company specializing in high-quality Bio-Stimulants, Bio-Pesticides, PGRs, and Micronutrients.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-dark transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-dark transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-dark transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-dark transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-accent transition">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-accent transition">About Us</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-accent transition">Products</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-accent transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Product Categories</h3>
+                    <ul class="space-y-3">
+                        <li><a href="products.html" class="text-gray-400 hover:text-accent transition">Bio-Stimulants</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-accent transition">Bio-Pesticides</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-accent transition">Plant Growth Regulators</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-accent transition">Micronutrients</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-accent mt-1"></i>
+                            <span class="text-gray-400">Gat No. 315/1, Plot No. 25, Chatrapati Shahu Co-Op Industrial Estate, Shirol, Kolhapur, Maharashtra 416103</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-accent"></i>
+                            <a href="tel:8847705234" class="text-gray-400 hover:text-accent transition">88-477-05234</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-accent"></i>
+                            <a href="mailto:info@grownextbiochem.com" class="text-gray-400 hover:text-accent transition">info@grownextbiochem.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2026 Grownext Biochem. All Rights Reserved. | Green Growth, Bright Future</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    
+    <!-- Owl Carousel JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+</body>
+</html>
