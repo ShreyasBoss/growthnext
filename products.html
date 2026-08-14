@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products - Grownext Biochem</title>
     
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Owl Carousel CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
     
     <script>
@@ -33,7 +42,7 @@
     </script>
     
     <style>
-        /* Modal Styles */
+        /* ============ MODAL STYLES ============ */
         .modal {
             display: none;
             position: fixed;
@@ -140,7 +149,7 @@
             }
         }
         
-        /* View Details Button */
+        /* ============ VIEW DETAILS BUTTON ============ */
         .view-details-btn {
             background: linear-gradient(90deg, #2D6A4F 0%, #40916C 100%);
             color: white;
@@ -168,39 +177,89 @@
             overflow: hidden;
         }
         
-        /* Product Image Styles */
-        .product-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
+        /* ============ PRODUCT IMAGE STYLES (Responsive) ============ */
+        .product-image-wrapper {
+            overflow: hidden;
             border-radius: 12px 12px 0 0;
+            /* margin: -24px -24px 20px -24px; */
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #e5e7eb;
+            display: block;
+        }
+        
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
             transition: transform 0.3s ease;
+            display: block;
+        }
+        
+        /* Responsive aspect ratios */
+        @media (max-width: 480px) {
+            .product-image-wrapper {
+                aspect-ratio: 16 / 9;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 768px) {
+            .product-image-wrapper {
+                aspect-ratio: 16 / 10;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .product-image-wrapper {
+                aspect-ratio: 4 / 3;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .product-image-wrapper {
+                aspect-ratio: 16 / 10;
+            }
         }
         
         .product-card:hover .product-image {
             transform: scale(1.05);
         }
         
-        .product-image-wrapper {
-            overflow: hidden;
-            border-radius: 12px 12px 0 0;
-            margin: -24px -24px 20px -24px;
-        }
-        
-        /* Modal Image */
+        /* ============ MODAL IMAGE (Responsive) ============ */
         .modal-product-image {
             width: 100%;
-            height: 250px;
+            aspect-ratio: 16 / 9;
             object-fit: cover;
+            object-position: center;
             border-radius: 12px;
             margin-bottom: 20px;
+            display: block;
+            background: #e5e7eb;
+        }
+        
+        @media (max-width: 480px) {
+            .modal-product-image {
+                aspect-ratio: 4 / 3;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .modal-product-image {
+                aspect-ratio: 21 / 9;
+            }
         }
     </style>
 </head>
 <body class="font-poppins bg-white">
     
-    <!-- Header -->
+    <!-- ============ HEADER ============ -->
     <header class="fixed w-full z-50 transition-all duration-300" id="header">
+        <!-- Top Bar -->
         <div class="bg-dark text-white">
             <div class="container mx-auto px-4 py-2 flex justify-between items-center text-sm">
                 <div class="hidden md:flex space-x-6">
@@ -220,19 +279,16 @@
             </div>
         </div>
         
+        <!-- Main Navigation -->
         <div class="bg-white shadow-lg" id="navbar">
             <div class="container mx-auto px-4">
                 <div class="flex justify-between items-center py-4">
+                    <!-- Logo -->
                     <a href="index.html" class="flex items-center space-x-2">
-                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                            <i class="fas fa-leaf text-white text-2xl"></i>
-                        </div>
-                        <div>
-                            <h1 class="text-xl font-bold text-primary leading-tight">Grownext</h1>
-                            <p class="text-xs text-secondary -mt-1">Biochem</p>
-                        </div>
+                        <img src="./images/logo.jpeg" class="h-12 w-auto sm:h-14 md:h-16" alt="Grownext Biochem Logo" onerror="this.src='https://via.placeholder.com/200x60?text=Grownext+Biochem'">
                     </a>
                     
+                    <!-- Desktop Navigation -->
                     <nav class="hidden lg:flex space-x-8">
                         <a href="index.html" class="text-gray-700 font-medium hover:text-accent transition">Home</a>
                         <a href="about.html" class="text-gray-700 font-medium hover:text-accent transition">About Us</a>
@@ -241,10 +297,12 @@
                         <a href="contact.html" class="text-gray-700 font-medium hover:text-accent transition">Contact</a>
                     </nav>
                     
+                    <!-- CTA Button -->
                     <a href="contact.html" class="hidden lg:inline-block bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-dark transition duration-300">
                         Get In Touch
                     </a>
                     
+                    <!-- Mobile Menu Button -->
                     <button id="mobile-menu-btn" class="lg:hidden text-primary focus:outline-none">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
@@ -252,6 +310,7 @@
             </div>
         </div>
         
+        <!-- Mobile Menu -->
         <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-lg">
             <div class="container mx-auto px-4 py-4 space-y-3">
                 <a href="index.html" class="block text-gray-700 font-medium py-2 border-b border-gray-100">Home</a>
@@ -263,47 +322,47 @@
         </div>
     </header>
 
-    <!-- Page Header -->
+    <!-- ============ PAGE HEADER ============ -->
     <section class="pt-32 pb-20 bg-dark">
         <div class="container mx-auto px-4 text-center">
-            <h1 class="text-5xl lg:text-6xl font-bold text-white mb-4">Our Products</h1>
-            <p class="text-xl text-gray-300">Comprehensive Agri-Input Solutions for Every Stage of Crop Development</p>
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4 pt-8">Our Products</h1>
+            <p class="text-lg lg:text-xl text-gray-300">Comprehensive Agri-Input Solutions for Every Stage of Crop Development</p>
         </div>
     </section>
 
-    <!-- Products Section with Category Filter -->
-    <section class="py-20 bg-cream">
+    <!-- ============ PRODUCTS SECTION ============ -->
+    <section class="py-16 lg:py-20 bg-cream">
         <div class="container mx-auto px-4">
             <!-- Filter Buttons -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12" id="filter-buttons">
-                <button class="filter-btn active px-6 py-3 rounded-full font-semibold bg-primary text-white hover:bg-dark transition" data-filter="all">
+            <div class="flex flex-wrap justify-center gap-3 lg:gap-4 mb-10 lg:mb-12" id="filter-buttons">
+                <button class="filter-btn active px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold bg-primary text-white hover:bg-dark transition text-sm lg:text-base" data-filter="all">
                     All Products
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition" data-filter="bio-stimulants">
+                <button class="filter-btn px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition text-sm lg:text-base" data-filter="bio-stimulants">
                     Bio-Stimulants
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition" data-filter="bio-pesticides">
+                <button class="filter-btn px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition text-sm lg:text-base" data-filter="bio-pesticides">
                     Bio-Pesticides
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition" data-filter="pgrs">
+                <button class="filter-btn px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition text-sm lg:text-base" data-filter="pgrs">
                     Plant Growth Regulators
                 </button>
-                <button class="filter-btn px-6 py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition" data-filter="micronutrients">
+                <button class="filter-btn px-5 lg:px-6 py-2.5 lg:py-3 rounded-full font-semibold bg-white text-primary border-2 border-primary hover:bg-primary hover:text-white transition text-sm lg:text-base" data-filter="micronutrients">
                     Micronutrients
                 </button>
             </div>
 
             <!-- Category A: Bio-Stimulants -->
             <div class="mb-16">
-                <h2 class="text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="bio-stimulants">
+                <h2 class="text-2xl lg:text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="bio-stimulants">
                     <i class="fas fa-seedling text-accent mr-3"></i> Bio-Stimulants
                 </h2>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     <!-- Novagrow -->
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400&h=250&fit=crop" alt="Novagrow" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Novagrow'">
+                                <img src="./images/novagrowpluse.jpeg" alt="Novagrow" class="product-image" >
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Novagrow</h3>
@@ -318,7 +377,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=400&h=250&fit=crop" alt="Growmaxx" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Growmaxx'">
+                                <img src="./images/growmaxx.jpeg" alt="Growmaxx" class="product-image" >
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Growmaxx</h3>
@@ -333,7 +392,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&h=250&fit=crop" alt="Budlift" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Budlift'">
+                                <img src="./images/budlift.jpeg" alt="Budlift" class="product-image" >
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Budlift</h3>
@@ -348,7 +407,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=400&h=250&fit=crop" alt="Rhodomaxx" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Rhodomaxx'">
+                                <img src="./images/rhodomaxx.jpeg" alt="Rhodomaxx" class="product-image" ">
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Rhodomaxx</h3>
@@ -363,7 +422,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&h=250&fit=crop" alt="Siliguard" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Siliguard'">
+                                <img src="./images/siliguard.jpeg" alt="Siliguard" class="product-image" ">
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Siliguard</h3>
@@ -378,7 +437,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=250&fit=crop" alt="Growstick" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Growstick'">
+                                <img src="./images/growstick.jpeg" alt="Growstick" class="product-image" ">
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Growstick</h3>
@@ -393,7 +452,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=400&h=250&fit=crop" alt="HumiGrow Liquid" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=HumiGrow+Liquid'">
+                                <img src="./images/humigrow-liquid.jpeg" alt="HumiGrow Liquid" class="product-image" iquid'">
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">HumiGrow (Liquid)</h3>
@@ -408,7 +467,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-stimulants">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=400&h=250&fit=crop" alt="Humigrow GR" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Humigrow+GR'">
+                                <img src="./images/humigrow-gr.jpeg" alt="Humigrow GR" class="product-image" R'">
                             </div>
                             <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Stimulant</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Humigrow GR (Granular)</h3>
@@ -423,15 +482,15 @@
 
             <!-- Category B: Bio-Pesticides -->
             <div class="mb-16">
-                <h2 class="text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="bio-pesticides">
+                <h2 class="text-2xl lg:text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="bio-pesticides">
                     <i class="fas fa-shield-virus text-accent mr-3"></i> Bio-Pesticides
                 </h2>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     <!-- Dr. Trigrow -->
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-pesticides">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400&h=250&fit=crop" alt="Dr. Trigrow" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Dr+Trigrow'">
+                                <img src="./images/dr-trigrow.jpeg" alt="Dr. Trigrow" class="product-image" '">
                             </div>
                             <span class="inline-block bg-secondary/10 text-secondary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Pesticide</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Dr. Trigrow</h3>
@@ -446,7 +505,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="bio-pesticides">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=400&h=250&fit=crop" alt="Dr. Pseugrow" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Dr+Pseugrow'">
+                                <img src="./images/dr-pseugrow.jpeg" alt="Dr. Pseugrow" class="product-image" w'">
                             </div>
                             <span class="inline-block bg-secondary/10 text-secondary text-xs font-semibold px-4 py-1 rounded-full mb-4">Bio-Pesticide</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Dr. Pseugrow</h3>
@@ -461,15 +520,15 @@
 
             <!-- Category C: Plant Growth Regulators -->
             <div class="mb-16">
-                <h2 class="text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="pgrs">
-                    <i class="fas fa-flower text-accent mr-3"></i> Plant Growth Regulators (PGRs)
+                <h2 class="text-2xl lg:text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="pgrs">
+                    <i class="fas fa-seedling text-accent mr-3"></i> Plant Growth Regulators (PGRs)
                 </h2>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     <!-- Florasia -->
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="pgrs">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1463320726281-696a485928c7?w=400&h=250&fit=crop" alt="Florasia" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Florasia'">
+                                <img src="./images/florasia.jpeg" alt="Florasia" class="product-image" >
                             </div>
                             <span class="inline-block bg-accent/10 text-accent text-xs font-semibold px-4 py-1 rounded-full mb-4">PGR</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Florasia</h3>
@@ -484,7 +543,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="pgrs">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=400&h=250&fit=crop" alt="Sizelon" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Sizelon'">
+                                <img src="./images/sizelon.jpeg" alt="Sizelon" class="product-image" 
                             </div>
                             <span class="inline-block bg-accent/10 text-accent text-xs font-semibold px-4 py-1 rounded-full mb-4">PGR</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Sizelon</h3>
@@ -499,7 +558,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="pgrs">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=400&h=250&fit=crop" alt="Grapejet" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Grapejet'">
+                                <img src="./images/grapejet.jpeg" alt="Grapejet" class="product-image" >
                             </div>
                             <span class="inline-block bg-accent/10 text-accent text-xs font-semibold px-4 py-1 rounded-full mb-4">PGR</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Grapejet</h3>
@@ -514,15 +573,15 @@
 
             <!-- Category D: Micronutrients -->
             <div class="mb-16">
-                <h2 class="text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="micronutrients">
+                <h2 class="text-2xl lg:text-3xl font-bold text-dark mb-8 flex items-center category-header" data-category="micronutrients">
                     <i class="fas fa-flask text-accent mr-3"></i> Micronutrients
                 </h2>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     <!-- Borcal-X -->
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="micronutrients">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=400&h=250&fit=crop" alt="Borcal-X" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Borcal-X'">
+                                <img src="./images/borcalx.jpeg" alt="Borcal-X" class="product-image" >
                             </div>
                             <span class="inline-block bg-dark/10 text-dark text-xs font-semibold px-4 py-1 rounded-full mb-4">Micronutrient</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Borcal-X</h3>
@@ -537,7 +596,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="micronutrients">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400&h=250&fit=crop" alt="EDTA Zinc" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=EDTA+Zinc'">
+                                <img src="./images/zinc-12.jpeg" alt="EDTA Zinc" class="product-image" ">
                             </div>
                             <span class="inline-block bg-dark/10 text-dark text-xs font-semibold px-4 py-1 rounded-full mb-4">Micronutrient</span>
                             <h3 class="text-xl font-bold text-dark mb-3">EDTA Zinc 12%</h3>
@@ -552,7 +611,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="micronutrients">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&h=250&fit=crop" alt="Combi Grade 1" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Combi+Grade+1'">
+                                <img src="./images/combi-grade-1.jpeg" alt="Combi Grade 1" class="product-image" e+1'">
                             </div>
                             <span class="inline-block bg-dark/10 text-dark text-xs font-semibold px-4 py-1 rounded-full mb-4">Micronutrient</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Combi Grade 1</h3>
@@ -567,7 +626,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="micronutrients">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=400&h=250&fit=crop" alt="Combi Grade 2" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Combi+Grade+2'">
+                                <img src="./images/combi-grade-2.jpeg" alt="Combi Grade 2" class="product-image" e+2'">
                             </div>
                             <span class="inline-block bg-dark/10 text-dark text-xs font-semibold px-4 py-1 rounded-full mb-4">Micronutrient</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Combi Grade 2</h3>
@@ -582,7 +641,7 @@
                     <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="micronutrients">
                         <div class="p-6">
                             <div class="product-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=400&h=250&fit=crop" alt="Boron 20%" class="product-image" onerror="this.src='https://via.placeholder.com/400x250?text=Boron+20%25'">
+                                <img src="./images/boron-20.jpeg" alt="Boron 20%" class="product-image" 5'">
                             </div>
                             <span class="inline-block bg-dark/10 text-dark text-xs font-semibold px-4 py-1 rounded-full mb-4">Micronutrient</span>
                             <h3 class="text-xl font-bold text-dark mb-3">Boron 20%</h3>
@@ -597,7 +656,7 @@
         </div>
     </section>
 
-    <!-- Product Modal -->
+    <!-- ============ PRODUCT MODAL ============ -->
     <div id="productModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -605,7 +664,7 @@
                     <i class="fas fa-times"></i>
                 </button>
                 <span id="modalCategory" class="inline-block bg-white/20 text-white text-xs font-semibold px-4 py-1 rounded-full mb-2"></span>
-                <h2 id="modalTitle" class="text-3xl font-bold text-white"></h2>
+                <h2 id="modalTitle" class="text-2xl lg:text-3xl font-bold text-white"></h2>
             </div>
             <div class="modal-body" id="modalBody">
                 <!-- Dynamic content will be inserted here -->
@@ -613,30 +672,24 @@
         </div>
     </div>
 
-    <!-- CTA Section -->
-    <section class="py-20 bg-dark">
+    <!-- ============ CTA SECTION ============ -->
+    <section class="py-16 lg:py-20 bg-dark">
         <div class="container mx-auto px-4 text-center">
-            <h2 class="text-4xl font-bold text-white mb-6">Need Help Choosing the Right Product?</h2>
-            <p class="text-xl text-gray-300 mb-8">Our experts are here to help you select the best solutions for your crops.</p>
-            <a href="contact.html" class="bg-accent text-dark px-8 py-4 rounded-full font-bold hover:bg-light transition duration-300 transform hover:scale-105 inline-block">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4 lg:mb-6">Need Help Choosing the Right Product?</h2>
+            <p class="text-lg lg:text-xl text-gray-300 mb-6 lg:mb-8">Our experts are here to help you select the best solutions for your crops.</p>
+            <a href="contact.html" class="bg-accent text-dark px-6 lg:px-8 py-3 lg:py-4 rounded-full font-bold hover:bg-light transition duration-300 transform hover:scale-105 inline-block text-sm lg:text-base">
                 Contact Our Experts <i class="fas fa-arrow-right ml-2"></i>
             </a>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white pt-20 pb-10">
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-dark text-white pt-16 lg:pt-20 pb-8 lg:pb-10">
         <div class="container mx-auto px-4">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <div class="flex items-center space-x-2 mb-6">
-                        <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
-                            <i class="fas fa-leaf text-dark text-2xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-white">Grownext</h3>
-                            <p class="text-xs text-gray-400">Biochem</p>
-                        </div>
+            <div class="flex items-center space-x-2 mb-6">
+                        <img src="./images/logo.jpeg" class="size-32 border-2 border-white rounded-xl" alt="">
                     </div>
                     <p class="text-gray-400 mb-6">Manufactured and Marketed by Grownext Biochem.</p>
                     <div class="flex space-x-4">
@@ -688,17 +741,18 @@
         </div>
     </footer>
 
+    <!-- ============ SCRIPTS ============ -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
     
     <script>
-        // Product data for modal with images
+        // ============ PRODUCT DATA ============
         const productsData = {
             'novagrow': {
                 category: 'Bio-Stimulant',
                 title: 'Novagrow',
-                image: 'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=600&h=300&fit=crop',
+                image: './images/novagrowpluse.jpeg',
                 description: 'Enriched with natural seaweed extract, amino acids, humic substances, essential minerals, and balanced NPK. Works at the cellular level to enhance plant vigor, stimulate root development, and improve environmental stress resistance.',
                 ingredients: 'Natural seaweed extract, amino acids, humic substances, essential minerals',
                 dosage: 'Fertigation & Foliar Spray | Drip: 5 Lit/Acre | Spray: 5 ml/Lit',
@@ -707,7 +761,7 @@
             'growmaxx': {
                 category: 'Bio-Stimulant',
                 title: 'Growmaxx',
-                image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&h=300&fit=crop',
+                image: './images/growmaxx.jpeg',
                 description: 'Highly concentrated protein hydrolysate (36.04%) formulated to boost overall plant growth naturally.',
                 ingredients: 'Protein hydrolysate 36.04%',
                 dosage: 'Fertigation, Foliar Spray & Drenching | Spray: 2 ml/Lit | Drip/Drenching: 1 Lit/Acre',
@@ -716,7 +770,7 @@
             'budlift': {
                 category: 'Bio-Stimulant',
                 title: 'Budlift',
-                image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&h=300&fit=crop',
+                image: './images/budlift.jpeg',
                 description: 'Scientifically formulated to break crop dormancy and stimulate uniform bud sprouting.',
                 ingredients: 'Protein hydrolysate (Animal Source), Carriers and stabilizers QS',
                 dosage: 'Fertigation & Foliar Spray | Foliar Spray: 2–3 ml/Lit | Drip/Drenching: 1 L/Acre',
@@ -725,7 +779,7 @@
             'rhodomaxx': {
                 category: 'Bio-Stimulant',
                 title: 'Rhodomaxx',
-                image: 'https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=600&h=300&fit=crop',
+                image: './images/rhodomaxx.jpeg',
                 description: 'Highly concentrated red seaweed-based plant biostimulant that improves plant metabolism.',
                 ingredients: 'Kappaphycus alvarezii (Liquid), Carriers and stabilizers',
                 dosage: 'Fertigation & Foliar Spray | Foliar Spray: 2–3 ml/Lit | Drip/Drenching: 1 L/Acre',
@@ -734,7 +788,7 @@
             'siliguard': {
                 category: 'Bio-Stimulant',
                 title: 'Siliguard',
-                image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&h=300&fit=crop',
+                image: './images/siliguard.jpeg',
                 description: 'Premium plant nutrition containing highly bioavailable Ortho Silicic Acid (18%).',
                 ingredients: 'Ortho Silicic Acid, Stabilizing agents',
                 dosage: 'Fertigation & Foliar Spray | Foliar Spray: 0.5–1 ml/Lit',
@@ -743,7 +797,7 @@
             'growstick': {
                 category: 'Bio-Stimulant',
                 title: 'Growstick',
-                image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=300&fit=crop',
+                image: './images/growstick.jpeg',
                 description: 'High-performance agricultural adjuvant that enhances adhesion and spreadability.',
                 ingredients: 'Bio-surfactant L extracted from selective beneficial microbes',
                 dosage: 'Fertigation & Foliar Spray | 1 ml per litre of water',
@@ -752,7 +806,7 @@
             'humigrow-liquid': {
                 category: 'Bio-Stimulant',
                 title: 'HumiGrow (Liquid)',
-                image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&h=300&fit=crop',
+                image: './images/humigrow-liquid.jpeg',
                 description: 'Soil biostimulant combining high-grade humic acid with mycorrhizal fungi.',
                 ingredients: 'Humic Acid, Mycorrhizae, Metabolites',
                 dosage: 'Fertigation and Drenching | 500 ml per acre',
@@ -761,7 +815,7 @@
             'humigrow-gr': {
                 category: 'Bio-Stimulant',
                 title: 'Humigrow GR (Granular)',
-                image: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600&h=300&fit=crop',
+                image: './images/humigrow-gr.jpeg',
                 description: 'High-quality granular soil enhancer made from Humic Acid, Fulvic Acid, and Amino Acids.',
                 ingredients: 'Humic acid 51%, Fulvic 25%, Amino 15%',
                 dosage: 'Broadcasting purpose | 10 kg/Acre',
@@ -770,7 +824,7 @@
             'dr-trigrow': {
                 category: 'Bio-Pesticide',
                 title: 'Dr. Trigrow',
-                image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600&h=300&fit=crop',
+                image: './images/dr-trigrow.jpeg',
                 description: 'Powerful bio-fungicide based on Trichoderma viride that combats soil-borne pathogens.',
                 ingredients: 'Trichoderma Viride Micro-Organism (1×10⁸ cells/ml)',
                 dosage: 'Fertigation & Foliar Spray | Drip: 1 Lit/Acre | Spray: 5 ml/Lit',
@@ -779,7 +833,7 @@
             'dr-pseugrow': {
                 category: 'Bio-Pesticide',
                 title: 'Dr. Pseugrow',
-                image: 'https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&h=300&fit=crop',
+                image: './images/dr-pseugrow.jpeg',
                 description: 'High-efficiency organic biological agent containing Pseudomonas fluorescens.',
                 ingredients: 'Pseudomonas Fluorescens (1×10⁸ cells/ml)',
                 dosage: 'Fertigation & Foliar Spray | Drip: 1 Lit/Acre | Spray: 5 ml/Lit',
@@ -788,7 +842,7 @@
             'florasia': {
                 category: 'PGR',
                 title: 'Florasia',
-                image: 'https://images.unsplash.com/photo-1463320726281-696a485928c7?w=600&h=300&fit=crop',
+                image: './images/florasia.jpeg',
                 description: 'Formulated to promote rapid flower bud initiation and enhance flower setting.',
                 ingredients: 'Amino Acid, Seaweed Extract, Bio Enzymes, Micro Nutrients',
                 dosage: 'Foliar Spray | 1–2 ml per lit of water',
@@ -797,7 +851,7 @@
             'sizelon': {
                 category: 'PGR',
                 title: 'Sizelon',
-                image: 'https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=600&h=300&fit=crop',
+                image: './images/sizelon.jpeg',
                 description: 'Plant-based biostimulant developed to increase fruit size, weight, and quality.',
                 ingredients: 'Cytokinins, Amino Acids, Seaweed Extracts, Natural Enzymes',
                 dosage: 'Fertigation, Foliar Spray & Drenching | Foliar Spray: 2 ml/Lit | Drip: 1 Lit/Acre',
@@ -806,7 +860,7 @@
             'grapejet': {
                 category: 'PGR',
                 title: 'Grapejet',
-                image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=600&h=300&fit=crop',
+                image: './images/grapejet.jpeg',
                 description: 'Premium plant biostimulant for the elongation of grape bunches.',
                 ingredients: 'Calcium (0.50%), Natural plant extract (10.00%), Non-ionic surfactant (10.00%), Filler oil and extract (QS)',
                 dosage: 'Foliar Spray | 500 ml–1 Lit/Acre',
@@ -815,7 +869,7 @@
             'borcal-x': {
                 category: 'Micronutrient',
                 title: 'Borcal-X',
-                image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=600&h=300&fit=crop',
+                image: './images/borcalx.jpeg',
                 description: 'Advanced nutritional formulation containing Calcium and Boron.',
                 ingredients: 'Calcium oxide (as CaO), Boron (as B)',
                 dosage: 'Fertigation & Foliar Spray | Foliar Spray: 1–2 gm/Lit | Drip/Drenching: 500g–1 kg/Acre',
@@ -824,7 +878,7 @@
             'edta-zinc': {
                 category: 'Micronutrient',
                 title: 'EDTA Zinc 12%',
-                image: 'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=600&h=300&fit=crop',
+                image: './images/zinc-12.jpeg',
                 description: 'Advanced EDTA technology micronutrient fertilizer for superior growth.',
                 ingredients: 'Zinc (as EDTA chelated), Chelating Agent (EDTA), Inert Ingredients',
                 dosage: 'Fertigation & Foliar Spray | Foliar Spray: 0.5–1.0 g/Lit | Drip/Soil: 250–500 g/Acre',
@@ -833,7 +887,7 @@
             'combi-grade-1': {
                 category: 'Micronutrient',
                 title: 'Combi Grade 1',
-                image: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=300&fit=crop',
+                image: './images/combi-grade-1.jpeg',
                 description: 'Mix micronutrient mixture fertilizer for soil and drip application.',
                 ingredients: 'Zinc (Zn), Iron (Fe), Manganese (Mn), Boron (B), Copper (Cu), Inert Ingredients',
                 dosage: 'Soil & Drip | 2–3 kg per acre',
@@ -842,7 +896,7 @@
             'combi-grade-2': {
                 category: 'Micronutrient',
                 title: 'Combi Grade 2',
-                image: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&h=300&fit=crop',
+                image: './images/combi-grade-2.jpeg',
                 description: 'Mix micronutrient fertilizer for versatile foliar and soil application.',
                 ingredients: 'Zinc, Iron, Manganese, Copper (all chelated), Boron, Molybdenum, Chelating Agent',
                 dosage: 'Soil, Drip & Foliar | Foliar: 1–2 g/Lit | Soil/Drip: 1–2 kg/Acre',
@@ -851,7 +905,7 @@
             'boron-20': {
                 category: 'Micronutrient',
                 title: 'Boron 20%',
-                image: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?w=600&h=300&fit=crop',
+                image: './images/boron-20.jpeg',
                 description: 'Specialized micronutrient mixture for foliar spray application.',
                 ingredients: 'Boron (as EDTA chelated), Chelating Agent, Inert Ingredients',
                 dosage: 'Soil, Drip & Foliar | Foliar: 0.5–1.0 g/Lit | Soil/Drip: 250–500 g/Acre',
@@ -859,7 +913,7 @@
             }
         };
 
-        // Open Modal Function
+        // ============ OPEN MODAL FUNCTION ============
         function openProductModal(productId) {
             const product = productsData[productId];
             if (!product) return;
@@ -902,7 +956,7 @@
             document.body.classList.add('modal-open');
         }
 
-        // Close Modal Function
+        // ============ CLOSE MODAL FUNCTION ============
         function closeProductModal() {
             const modal = document.getElementById('productModal');
             modal.classList.remove('active');
